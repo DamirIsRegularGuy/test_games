@@ -1,0 +1,63 @@
+[gd_scene load_steps=10 format=3 uid="uid://cf6ue56gyvdqv"]
+
+[ext_resource type="Script" path="res://node_2d.gd" id="1_q6r6c"]
+[ext_resource type="Texture2D" uid="uid://qrdrkvm7h5j4" path="res://PNG (Transparent)/star_09.png" id="2_epypp"]
+[ext_resource type="Script" path="res://character_body_2d.gd" id="3_0hol4"]
+[ext_resource type="Script" path="res://character_body_2d_2.gd" id="3_q6r6c"]
+[ext_resource type="Texture2D" uid="uid://bxlenpdvyss27" path="res://PNG (Transparent)/spark_07.png" id="4_q6r6c"]
+[ext_resource type="PackedScene" uid="uid://dfifin4i06v3i" path="res://block.tscn" id="5_q6r6c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kdubu"]
+size = Vector2(96, 1.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q6r6c"]
+radius = 16.0
+
+[sub_resource type="Curve2D" id="Curve2D_q6r6c"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 16, 16, 0, 0, 0, 0, 464, 16, 0, 0, 0, 0, 464, 48, 0, 0, 0, 0, 16, 48, 0, 0, 0, 0, 16, 80, 0, 0, 0, 0, 464, 80, 0, 0, 0, 0, 464, 112, 0, 0, 0, 0, 16, 112, 0, 0, 0, 0, 16, 144, 0, 0, 0, 0, 464, 144, 0, 0, 0, 0, 464, 176, 0, 0, 0, 0, 16, 176, 0, 0, 0, 0, 16, 208, 0, 0, 0, 0, 464, 208, 0, 0, 0, 0, 464, 240, 0, 0, 0, 0, 16, 240, 0, 0, 0, 0, 16, 272, 0, 0, 0, 0, 464, 272, 0, 0, 0, 0, 464, 304, 0, 0, 0, 0, 16, 304, 0, 0, 0, 0, 16, 336, 0, 0, 0, 0, 464, 336)
+}
+point_count = 22
+
+[node name="Node2D" type="Node2D" groups=["blocks"]]
+script = ExtResource("1_q6r6c")
+block_scene = ExtResource("5_q6r6c")
+block_count = 50
+
+[node name="ColorRect" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(480, 720)
+offset_right = 480.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 1)
+
+[node name="platform" type="CharacterBody2D" parent="."]
+position = Vector2(48, 688)
+motion_mode = 1
+slide_on_ceiling = false
+wall_min_slide_angle = 0.0
+platform_on_leave = 1
+safe_margin = 0.001
+script = ExtResource("3_0hol4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="platform"]
+shape = SubResource("RectangleShape2D_kdubu")
+
+[node name="Sprite2D" type="Sprite2D" parent="platform"]
+position = Vector2(0, 1.52588e-05)
+scale = Vector2(0.183594, 0.15313)
+texture = ExtResource("4_q6r6c")
+
+[node name="CharacterBody2D2" type="CharacterBody2D" parent="."]
+position = Vector2(0, 680)
+motion_mode = 1
+script = ExtResource("3_q6r6c")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="CharacterBody2D2"]
+shape = SubResource("CircleShape2D_q6r6c")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D2"]
+scale = Vector2(0.120434, 0.120434)
+texture = ExtResource("2_epypp")
+
+[node name="blockpath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_q6r6c")

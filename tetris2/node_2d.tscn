@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://cbx5h4onmelmg"]
+
+[ext_resource type="Script" path="res://node_2d.gd" id="1_0e48y"]
+[ext_resource type="PackedScene" uid="uid://ckaoe63du2m6" path="res://block.tscn" id="2_epypp"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_0e48y")
+block = ExtResource("2_epypp")
+grid_width = 15
+
+[node name="Label" type="Label" parent="."]
+offset_top = 784.0
+offset_right = 480.0
+offset_bottom = 896.0
+horizontal_alignment = 1

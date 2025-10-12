@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://dm5jrnxmxnuof"]
+
+[ext_resource type="Texture2D" uid="uid://dlj0lug17ph0p" path="res://icon.svg" id="1_gk6bx"]
+
+[sub_resource type="PhysicsMaterial" id="1"]
+bounce = 0.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lww6v"]
+size = Vector2(62, 63)
+
+[node name="Ball" type="RigidBody2D"]
+physics_material_override = SubResource("1")
+gravity_scale = 4.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_gk6bx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, -0.5)
+shape = SubResource("RectangleShape2D_lww6v")

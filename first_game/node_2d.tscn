@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://brlvypjg4mp3y"]
+
+[ext_resource type="PackedScene" uid="uid://b5dspf3xksket" path="res://sprite_2d.tscn" id="1_wtcfe"]
+
+[node name="Node2D" type="Node2D"]
+position = Vector2(-1, 0)
+
+[node name="Sprite2D" parent="." instance=ExtResource("1_wtcfe")]
+
+[node name="Timer" type="Timer" parent="Sprite2D"]
+autostart = true
+
+[node name="Button" type="Button" parent="."]
+offset_left = 43.0
+offset_top = 22.0
+offset_right = 240.0
+offset_bottom = 87.0
+text = "toggle motion"
+
+[connection signal="pressed" from="Button" to="Sprite2D" method="_on_button_pressed"]

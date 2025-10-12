@@ -1,0 +1,176 @@
+[gd_scene load_steps=17 format=3 uid="uid://bc04jgq832nvc"]
+
+[ext_resource type="Script" uid="uid://cdgxywqbw37jv" path="res://Main.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dm5jrnxmxnuof" path="res://Ball.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://dkq1swbmmxmbq" path="res://assets/Bouncy Platform Long.png" id="3"]
+[ext_resource type="Script" uid="uid://ctdahpgvxqkpv" path="res://wall_7.gd" id="4_cm0pq"]
+[ext_resource type="Script" uid="uid://8u451u4gnkjb" path="res://wall_9.gd" id="5_fos0i"]
+[ext_resource type="Script" uid="uid://b0352hi8pujlw" path="res://ball.gd" id="6_3dxm6"]
+
+[sub_resource type="PhysicsMaterial" id="1"]
+bounce = 0.5
+
+[sub_resource type="CapsuleShape2D" id="2"]
+radius = 28.4292
+height = 312.664
+
+[sub_resource type="PhysicsMaterial" id="3"]
+bounce = 0.5
+
+[sub_resource type="PhysicsMaterial" id="4"]
+bounce = 0.5
+
+[sub_resource type="PhysicsMaterial" id="5"]
+bounce = 0.5
+
+[sub_resource type="PhysicsMaterial" id="6"]
+bounce = 0.5
+
+[sub_resource type="PhysicsMaterial" id="7"]
+bounce = 0.5
+
+[sub_resource type="PhysicsMaterial" id="8"]
+bounce = 0.5
+
+[sub_resource type="PhysicsMaterial" id="9"]
+bounce = 0.5
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3dxm6"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1")
+Ball = ExtResource("2")
+
+[node name="WallContainer" type="Node" parent="."]
+
+[node name="Wall2" type="StaticBody2D" parent="WallContainer"]
+position = Vector2(941.74, 530.157)
+rotation = -0.264907
+physics_material_override = SubResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="WallContainer/Wall2"]
+texture = ExtResource("3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallContainer/Wall2"]
+rotation = 1.5708
+shape = SubResource("2")
+
+[node name="Wall7" type="StaticBody2D" parent="WallContainer"]
+position = Vector2(570.79, 154)
+rotation = -1.02983
+physics_material_override = SubResource("3")
+script = ExtResource("4_cm0pq")
+
+[node name="Sprite2D" type="Sprite2D" parent="WallContainer/Wall7"]
+position = Vector2(-110.788, 0.0605774)
+texture = ExtResource("3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallContainer/Wall7"]
+position = Vector2(-109.931, -0.454399)
+rotation = 1.5708
+shape = SubResource("2")
+
+[node name="Wall9" type="StaticBody2D" parent="WallContainer"]
+position = Vector2(1062, 267)
+rotation = 1.07416
+physics_material_override = SubResource("4")
+script = ExtResource("5_fos0i")
+
+[node name="Sprite2D" type="Sprite2D" parent="WallContainer/Wall9"]
+position = Vector2(-132.628, 5.46725)
+texture = ExtResource("3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallContainer/Wall9"]
+position = Vector2(-133.03, 4.11159)
+rotation = 1.5708
+shape = SubResource("2")
+
+[node name="Wall8" type="StaticBody2D" parent="WallContainer"]
+position = Vector2(156, 135)
+rotation = 1.96175
+physics_material_override = SubResource("4")
+
+[node name="Sprite2D" type="Sprite2D" parent="WallContainer/Wall8"]
+position = Vector2(21.8707, 13.6994)
+texture = ExtResource("3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallContainer/Wall8"]
+position = Vector2(22.7953, 13.3183)
+rotation = 1.5708
+shape = SubResource("2")
+
+[node name="Wall4" type="StaticBody2D" parent="WallContainer"]
+position = Vector2(1057.67, 377.897)
+rotation = -1.5708
+physics_material_override = SubResource("5")
+
+[node name="Sprite2D" type="Sprite2D" parent="WallContainer/Wall4"]
+texture = ExtResource("3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallContainer/Wall4"]
+rotation = 1.5708
+shape = SubResource("2")
+
+[node name="Wall1" type="StaticBody2D" parent="WallContainer"]
+position = Vector2(208.838, 526.522)
+rotation = 0.315662
+physics_material_override = SubResource("6")
+
+[node name="Sprite2D" type="Sprite2D" parent="WallContainer/Wall1"]
+texture = ExtResource("3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallContainer/Wall1"]
+rotation = 1.5708
+shape = SubResource("2")
+
+[node name="Wall5" type="StaticBody2D" parent="WallContainer"]
+position = Vector2(91, 372.685)
+rotation = 1.5708
+physics_material_override = SubResource("7")
+
+[node name="Sprite2D" type="Sprite2D" parent="WallContainer/Wall5"]
+texture = ExtResource("3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallContainer/Wall5"]
+rotation = 1.5708
+shape = SubResource("2")
+
+[node name="Wall3" type="StaticBody2D" parent="WallContainer"]
+position = Vector2(457.924, 605.384)
+physics_material_override = SubResource("8")
+
+[node name="Sprite2D" type="Sprite2D" parent="WallContainer/Wall3"]
+texture = ExtResource("3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallContainer/Wall3"]
+rotation = 1.5708
+shape = SubResource("2")
+
+[node name="Wall6" type="StaticBody2D" parent="WallContainer"]
+position = Vector2(760.46, 606.226)
+physics_material_override = SubResource("9")
+
+[node name="Sprite2D" type="Sprite2D" parent="WallContainer/Wall6"]
+texture = ExtResource("3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallContainer/Wall6"]
+rotation = 1.5708
+shape = SubResource("2")
+
+[node name="Ball" parent="." instance=ExtResource("2")]
+position = Vector2(447.791, 125)
+gravity_scale = 10.0
+
+[node name="Ball2" parent="." instance=ExtResource("2")]
+position = Vector2(376.791, 214)
+gravity_scale = 10.0
+
+[node name="Ball3" parent="." instance=ExtResource("2")]
+position = Vector2(738.79, 119)
+physics_material_override = SubResource("PhysicsMaterial_3dxm6")
+gravity_scale = 10.0
+script = ExtResource("6_3dxm6")
+
+[node name="Ball4" parent="." instance=ExtResource("2")]
+position = Vector2(789.79, 212)
+gravity_scale = 10.0
