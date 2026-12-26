@@ -1,0 +1,11 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Игра</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#fff;font:14px system-ui,sans-serif}canvas{display:block;outline:none}#bar{position:fixed;top:8px;left:8px;z-index:1}#bar a{color:#fff;background:#0009;padding:4px 10px;border-radius:8px;text-decoration:none}#msg{position:fixed;bottom:12px;width:100%;text-align:center}</style></head><body>
+<div id="bar"><a href="./">← все игры</a></div><canvas id="canvas" tabindex="0"></canvas><div id="msg"><button id="go" style="font:inherit;font-size:20px;padding:10px 28px">▶ Старт</button></div>
+<script src="engine/index.js"></script><script>
+const games=['arkanoid','tetris','tetris2','instancing','first_game'];
+const g=new URLSearchParams(location.search).get('g'),msg=document.getElementById('msg'),canvas=document.getElementById('canvas');
+if(!games.includes(g))location.replace('./');else{
+document.getElementById("go").onclick=()=>{msg.textContent="Загрузка…";new Engine({canvas,executable:'engine/index',mainPack:'games/'+g+'.pck',canvasResizePolicy:2,focusCanvas:true,args:[],
+onProgress:(c,t)=>{if(t>0)msg.textContent='Загрузка… '+Math.round(c/t*100)+'%'}})
+.startGame().then(()=>{msg.textContent='';canvas.focus()},e=>{msg.textContent='Не удалось запустить: '+e.message});};}
+</script></body></html>

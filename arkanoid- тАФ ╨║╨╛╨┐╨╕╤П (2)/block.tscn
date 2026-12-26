@@ -1,0 +1,34 @@
+[gd_scene load_steps=4 format=3 uid="uid://dfifin4i06v3i"]
+
+[ext_resource type="Texture2D" uid="uid://cgwoisc51blhe" path="res://PNG (Black background)/circle_03.png" id="1_im0tn"]
+
+[sub_resource type="GDScript" id="GDScript_im0tn"]
+script/source = "extends StaticBody2D
+
+func _ready() -> void:
+	add_to_group(\"blocks\")
+
+func destroy():
+	var tween = create_tween()
+	tween.tween_property($Sprite2D, \"scale\", Vector2(0, 0), 0.2)
+	remove_from_group(\"blocks\")
+	get_parent().remove_from_group(\"blocks\")
+	$CollisionShape2D.set_deferred(\"disabled\", true)
+	tween.tween_callback(get_parent().queue_free)
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xfwl5"]
+size = Vector2(32, 32)
+
+[node name="block" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." groups=["blocks"]]
+script = SubResource("GDScript_im0tn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_xfwl5")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(-1.19209e-07, -1.19209e-07)
+scale = Vector2(0.0625, 0.0625)
+texture = ExtResource("1_im0tn")
